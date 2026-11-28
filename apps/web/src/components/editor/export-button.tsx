@@ -33,7 +33,7 @@ import {
 	EXPORT_QUALITY_VALUES,
 	type ExportFormat,
 	type ExportQuality,
-} from "@/lib/export";
+} from "@/export";
 import {
 	Check,
 	Download,
@@ -45,11 +45,11 @@ import {
 	Volume2,
 	AlertCircle,
 } from "lucide-react";
-import { useEditor } from "@/hooks/use-editor";
-import { DEFAULT_EXPORT_OPTIONS } from "@/lib/export/defaults";
+import { useEditor } from "@/editor/use-editor";
+import { DEFAULT_EXPORT_OPTIONS } from "@/export/defaults";
 import { toast } from "sonner";
 import type { FrameRate } from "opencut-wasm";
-import { formatFrameRate } from "@/lib/fps/utils";
+import { formatFrameRate } from "@/fps/utils";
 
 // Resolution Presets
 interface ResolutionPreset {

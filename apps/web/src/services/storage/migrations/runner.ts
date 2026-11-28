@@ -38,11 +38,12 @@ export async function runStorageMigrations({
 		hasCleanedUpMetaDb = true;
 	}
 
-	const projectsAdapter = new IndexedDBAdapter<ProjectRecord>(
-		"video-editor-projects",
-		"projects",
-		1,
-	);
+	const projectsAdapter = new IndexedDBAdapter<ProjectRecord>({
+		dbName: "video-editor-projects",
+		storeName: "projects",
+		version: 1,
+	});
+
 	const projects = await projectsAdapter.getAll();
 
 	const orderedMigrations = [...migrations].sort((a, b) => a.from - b.from);
@@ -55,6 +56,11 @@ export async function runStorageMigrations({
 		}
 
 		let projectRecord = project as ProjectRecord;
+		const projectId = getProjectId({ project: projectRecord });
+		if (!projectId) {
+			continue;
+		}
+
 		let currentVersion = getProjectVersion({ project: projectRecord });
 		const targetVersion = orderedMigrations.at(-1)?.to ?? currentVersion;
 
@@ -80,18 +86,16 @@ export async function runStorageMigrations({
 				continue;
 			}
 
-			const result = await migration.transform(projectRecord);
+			const result = await migration.run({
+				projectId,
+				project: projectRecord,
+			});
 
 			if (result.skipped) {
 				break;
 			}
 
-			const projectId = getProjectId({ project: result.project });
-			if (!projectId) {
-				break;
-			}
-
-			await projectsAdapter.set(projectId, result.project);
+			await projectsAdapter.set({ key: projectId, value: result.project });
 			migratedCount++;
 			currentVersion = migration.to;
 			projectRecord = result.project;
