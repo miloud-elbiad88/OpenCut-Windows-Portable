@@ -27,3 +27,7 @@ bun.lockb
 target/
 
 .cargo-tools/
+
+rust-migration-notes.md
+# Electron portable build output
+apps/electron/dist-portable/

@@ -1,13 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import { useEditor } from "@/hooks/use-editor";
+import { useEditor } from "@/editor/use-editor";
 import { Button } from "@/components/ui/button";
-import { ProjectInfoDialog } from "@/components/editor/dialogs/project-info-dialog";
-import { RenameProjectDialog } from "@/components/editor/dialogs/rename-project-dialog";
+import { ProjectInfoDialog } from "@/project/components/project-info-dialog";
+import { RenameProjectDialog } from "@/project/components/rename-project-dialog";
 import { toast } from "sonner";
 import { formatTimecode, mediaTimeToSeconds } from "opencut-wasm";
-import { formatFrameRate } from "@/lib/fps/utils";
+import { formatFrameRate } from "@/fps/utils";
 
 function DetailRow({
 	label,
